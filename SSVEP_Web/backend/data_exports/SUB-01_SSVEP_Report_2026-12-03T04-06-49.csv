@@ -1,0 +1,23 @@
+﻿SSVEP-BCI & FATIGUE ASSESSMENT REPORT
+Export_Date,03/12/2569,Export_Time,11:06:49
+
+1. SUBJECT PROFILE (ข้อมูลอาสาสมัคร)
+Subject_ID,Age_Years,Gender
+"SUB-01",20,"หญิง (Female)"
+
+2. OVERALL FATIGUE & PERFORMANCE SUMMARY (สรุปภาพรวม)
+Detected_Fatigue_Level_TH,Detected_Fatigue_Level_EN,Fatigue_Index_Pct,Final_Mental_Fatigue_1to5,Final_Eye_Fatigue_1to5,Total_Correct_Trials,Total_Trials,Overall_SSVEP_Accuracy_Pct
+"กลาง","Medium",55.0,3,3,301,360,83.61
+
+3. EVERY-5-TRIALS FATIGUE CHECKPOINTS (บันทึกความล้าทางจิตใจและสายตาทุก 5 รอบ)
+Condition,Trial_No,Mental_Fatigue_1to5,Eye_Fatigue_1to5,Will_Continue,EEG_Fatigue_Pct,EEG_Fatigue_Level
+"Checkerboard_Fundamental",60,3,3,"Yes",53,"กลาง"
+
+4. CONDITION-BY-CONDITION BREAKDOWN (ผลลัพธ์แยกตามเงื่อนไข)
+Condition_No,Stimulus_Pattern,Frequency_Mode,Status,Correct_Trials,Total_Trials,SSVEP_Response_Pct
+1,"Checkerboard","Fundamental","Completed",51,60,84.70
+2,"Checkerboard","Mixed","Completed",53,60,88.30
+3,"Dot 80","Fundamental","Completed",51,60,85.00
+4,"Dot 80","Mixed","Completed",50,60,83.30
+5,"Dot 160","Fundamental","Completed",49,60,81.70
+6,"Dot 160","Mixed","Completed",47,60,78.30

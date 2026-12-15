@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Subject Stimulus Display</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Thai', sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: rgb(128, 128, 128);
+        }
+
+        canvas {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* OVERLAY หน้าสรุปผลรวมให้เหมือนจอมอนิเตอร์ */
+        #sub-final-summary-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: #f3f6fa;
+            overflow-y: auto;
+            padding: 28px 24px;
+        }
+
+        #sub-final-summary-overlay.active {
+            display: block;
+        }
+
+        .sum-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sum-banner {
+            background: linear-gradient(120deg, #075966 0%, #0d7484 55%, #126b91 100%);
+            border-radius: 22px;
+            padding: 26px 30px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 12px 30px rgba(7, 89, 102, 0.18);
+        }
+
+        .sum-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .sum-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sum-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #e2eaf0;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sum-table-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2eaf0;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .sum-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .sum-table th {
+            background: #f8fafb;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 16px 20px;
+            border-bottom: 1px solid #e3eaf0;
+            text-transform: uppercase;
+        }
+
+        .sum-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #edf1f4;
+            color: #1e293b;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* =========================================================
+           DARK MODE สำหรับหน้าสรุปผลบนจอที่ 2 (โทนดำ-เทา)
+           ========================================================= */
+        html.dark #sub-final-summary-overlay {
+            background: #121212 !important;
+            color: #e4e4e7 !important;
+        }
+
+        html.dark .sum-card,
+        html.dark .sum-table-card {
+            background: #1b1b1d !important;
+            border-color: #2e2e32 !important;
+        }
+
+        html.dark .sum-table th {
+            background: #242427 !important;
+            color: #d4d4d8 !important;
+            border-color: #2e2e32 !important;
+        }
+
+        html.dark .sum-table td {
+            color: #f4f4f5 !important;
+            border-color: #2e2e32 !important;
+        }
+
+        html.dark #sub-sum-acc,
+        html.dark #sub-sum-total-trials,
+        html.dark .sum-table-card h3 {
+            color: #f4f4f5 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="subCanvas"></canvas>
+
+    <!-- OVERLAY: หน้าสรุปผลรวมเหมือนจอมอนิเตอร์ -->
+    <div id="sub-final-summary-overlay">
+        <div class="sum-container">
+            <div class="sum-banner">
+                <div>
+                    <div
+                        style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#9edbd8;letter-spacing:0.8px;">
+                        <span style="width:8px;height:8px;border-radius:50%;background:#65d3c7;"></span>
+                        <span>ขั้นตอนที่ 03 / 03 — EXPERIMENTAL SUMMARY</span>
+                    </div>
+                    <h2 style="font-size:24px;font-weight:700;margin-top:6px;">สรุปผลการทดลองและระดับความล้าของคุณ</h2>
+                    <p style="font-size:15px;color:#d8eaee;margin-top:4px;">
+                        รวบรวมผลการตอบสนองคลื่น SSVEP และระดับความล้าทั้ง 6 เงื่อนไข สำหรับนำไปวิเคราะห์ข้อมูลต่อ
+                    </p>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);padding:12px 20px;border-radius:14px;text-align:right;">
+                    <div style="font-size:11px;color:#9edbd8;font-weight:700;letter-spacing:0.8px;">SUBJECT ID</div>
+                    <div id="sub-sum-id" class="mono" style="font-size:20px;font-weight:700;">SUB-01</div>
+                </div>
+            </div>
+
+            <div class="sum-grid-3">
+                <div id="sub-sum-fcard" class="sum-card" style="border:2px solid #fde68a;">
+                    <div>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <span
+                                style="font-size:14px;font-weight:700;color:#475569;letter-spacing:0.02em;">สภาวะความล้าประเมินจาก
+                                SSVEP</span>
+                            <span id="sub-sum-fbadge" class="mono"
+                                style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">SSVEP
+                                Estimate</span>
+                        </div>
+                        <div style="margin-top:16px;display:flex;align-items:center;gap:14px;">
+                            <div id="sub-sum-ficon"
+                                style="width:48px;height:48px;border-radius:16px;background:#fffbeb;border:1px solid #fde68a;display:flex;align-items:center;justify-content:center;color:#d97706;flex-shrink:0;">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div id="sub-sum-ftitle" style="font-size:21px;font-weight:700;color:#b45309;">
+                                ความล้าระดับกลาง (Medium)
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        style="margin-top:20px;padding-top:14px;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;font-size:14px;">
+                        <span style="color:#475569;font-weight:500;">ดัชนีความล้าเฉลี่ย (Fatigue Index):</span>
+                        <span id="sub-sum-fidx" class="mono" style="font-weight:700;color:#b45309;">55.0%</span>
+                    </div>
+                </div>
+
+                <div class="sum-card">
+                    <div>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <span
+                                style="font-size:14px;font-weight:700;color:#475569;letter-spacing:0.02em;">อัตราการตอบสนอง
+                                SSVEP เฉลี่ย</span>
+                            <span id="sub-sum-cond-pill" class="mono"
+                                style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#edf7f7;color:#076875;border:1px solid #d9eded;">6
+                                Conditions</span>
+                        </div>
+                        <div style="margin-top:16px;display:flex;align-items:baseline;gap:10px;">
+                            <span id="sub-sum-acc" class="mono"
+                                style="font-size:34px;font-weight:700;color:#14283f;">85.6%</span>
+                            <span id="sub-sum-frac" class="mono"
+                                style="font-size:16px;font-weight:700;color:#087f8c;">(308 / 360 รอบ)</span>
+                        </div>
+                        <div style="font-size:14px;color:#475569;margin-top:6px;">
+                            สัดส่วนความคมชัดของคลื่นความถี่เป้าหมายตลอดการทดลอง</div>
+                    </div>
+                    <div
+                        style="margin-top:20px;padding:12px 14px;border-radius:12px;background:#f8fafb;border:1px solid #e3eaf0;display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+                        <span style="color:#475569;font-weight:500;">เงื่อนไขที่เสร็จสิ้นครบถ้วน</span>
+                        <span id="sub-sum-done" class="mono" style="font-size:15px;font-weight:700;color:#076875;">6 / 6
+                            เงื่อนไข</span>
+                    </div>
+                </div>
+
+                <div class="sum-card">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                            <span
+                                style="font-size:14px;font-weight:700;color:#475569;letter-spacing:0.02em;">อัตราถูก–ผิด
+                                (CLASSIFICATION)</span>
+                            <span id="sub-sum-id-sm" class="mono"
+                                style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#edf7f7;color:#076875;border:1px solid #d9eded;">SUB-01</span>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+                            <div style="background:#f0fdfa;border:1px solid #ccfbf1;border-radius:16px;padding:14px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-size:14px;font-weight:700;color:#0f766e;">✓ ถูกต้อง</span>
+                                    <span id="sub-sum-correct-pct" class="mono"
+                                        style="font-size:12px;font-weight:700;color:#0f766e;background:rgba(204,251,241,0.7);padding:2px 8px;border-radius:6px;">85.6%</span>
+                                </div>
+                                <div id="sub-sum-correct-cnt" class="mono"
+                                    style="font-size:26px;font-weight:700;color:#115e59;margin-top:8px;">
+                                    308 <span style="font-size:14px;font-weight:500;color:#0f766e;">ครั้ง</span>
+                                </div>
+                            </div>
+
+                            <div style="background:#fff1f2;border:1px solid #ffe4e6;border-radius:16px;padding:14px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-size:14px;font-weight:700;color:#e11d48;">✕ ผิด</span>
+                                    <span id="sub-sum-wrong-pct" class="mono"
+                                        style="font-size:12px;font-weight:700;color:#e11d48;background:#ffe4e6;padding:2px 8px;border-radius:6px;">14.4%</span>
+                                </div>
+                                <div id="sub-sum-wrong-cnt" class="mono"
+                                    style="font-size:26px;font-weight:700;color:#be123c;margin-top:8px;">
+                                    52 <span style="font-size:14px;font-weight:500;color:#e11d48;">ครั้ง</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="width:100%;height:10px;background:#ffe4e6;border-radius:999px;overflow:hidden;margin-top:16px;display:flex;">
+                            <div id="sub-sum-correct-bar" style="height:100%;width:85.6%;background:#14b8a6;"></div>
+                            <div id="sub-sum-wrong-bar" style="height:100%;width:14.4%;background:#fda4af;"></div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top:20px;padding-top:14px;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;font-size:14px;color:#475569;">
+                        <span style="font-weight:500;">จำนวนรอบทดสอบทั้งหมด:</span>
+                        <span id="sub-sum-total-trials" class="mono" style="font-weight:700;color:#1e293b;">360
+                            รอบ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sum-table-card">
+                <div
+                    style="padding:18px 24px;border-bottom:1px solid #edf1f4;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <h3 style="font-size:17px;font-weight:700;color:#14283f;">ตารางสรุปผลการทดลองแยกตามเงื่อนไขทั้ง 6
+                        แบบ</h3>
+                    <span
+                        style="font-size:13px;font-weight:600;padding:5px 14px;border-radius:8px;background:#edf7f7;color:#076875;border:1px solid #d9eded;">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="sum-table">
+                        <thead>
+                            <tr>
+                                <th style="padding-left:24px;">ลำดับ</th>
+                                <th>รูปแบบตัวกระตุ้น (Stimulus)</th>
+                                <th>ชุดความถี่ (Frequency Mode)</th>
+                                <th style="text-align:center;">ความถี่ที่ตอบสนองถูกต้อง (รอบ)</th>
+                                <th style="text-align:right;padding-right:24px;">อัตราการตอบสนอง SSVEP (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sub-sum-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/stimulus_engine.js?v=2"></script>
+    <script>
+        let latestState = { phase: 'IDLE', isRunning: false };
+        const subChannel = new BroadcastChannel('ssvep_bci_dual_screen');
+
+        // ซิงค์ธีมมืด/สว่างจากหน้าจอหลักทันทีที่โหลด
+        if (localStorage.getItem('ssvep_theme') === 'dark' ||
+            (window.opener && !window.opener.closed && window.opener.document.documentElement.classList.contains('dark'))) {
+            document.documentElement.classList.add('dark');
+        }
+
+        window.updateSubjectRenderState = function (newState) {
+            if (newState) latestState = newState;
+        };
+
+        subChannel.onmessage = (event) => {
+            if (event.data) latestState = event.data;
+        };
+
+        function resizeSubjectCanvas() {
+            const canvas = document.getElementById("subCanvas");
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const targetW = Math.floor(window.innerWidth * dpr);
+            const targetH = Math.floor(window.innerHeight * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+            }
+        }
+        window.addEventListener("resize", resizeSubjectCanvas);
+        resizeSubjectCanvas();
+
+        function subjectRenderLoop() {
+            const canvas = document.getElementById('subCanvas');
+            if (canvas && typeof StimulusEngine !== 'undefined') {
+                const frameState = { ...latestState };
+                if (frameState.isRunning && (frameState.phase === 'CUE' || frameState.phase === 'STIM') && frameState.phaseStartEpoch) {
+                    frameState.elapsed = (Date.now() - frameState.phaseStartEpoch) / 1000;
+                }
+                StimulusEngine.renderFrame(canvas.getContext('2d'), canvas.width, canvas.height, frameState);
+            }
+            requestAnimationFrame(subjectRenderLoop);
+        }
+        requestAnimationFrame(subjectRenderLoop);
+
+        window.enterSubjectFullscreen = function () {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { });
+            }
+        };
+
+        document.getElementById('subCanvas').addEventListener('click', window.enterSubjectFullscreen);
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.key === ' ') {
+                const sumOpen = document.getElementById('sub-final-summary-overlay')?.classList.contains('active');
+                const dualSurveyOpen = Boolean(document.getElementById('dual-fatigue-survey-modal'));
+                const feedbackOpen = Boolean(document.getElementById('trial-instant-feedback-popup'));
+                if (sumOpen || dualSurveyOpen || feedbackOpen) return;
+
+                e.preventDefault();
+                window.enterSubjectFullscreen();
+
+                if (window.opener && !window.opener.closed && typeof window.opener.startExperiment === 'function') {
+                    window.opener.startExperiment();
+                }
+            } else if (e.key === 'f' || e.key === 'F') {
+                window.enterSubjectFullscreen();
+            }
+        });
+
+        window.hideSubjectFinalSummary = function () {
+            const el = document.getElementById('sub-final-summary-overlay');
+            if (el) el.classList.remove('active');
+        };
+
+        window.showSubjectFinalSummary = function (summary) {
+            const isDark = (window.opener && !window.opener.closed && window.opener.document.documentElement.classList.contains('dark'))
+                || localStorage.getItem('ssvep_theme') === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+
+            document.getElementById('sub-sum-id').textContent = summary.subId || 'SUB-01';
+            document.getElementById('sub-sum-id-sm').textContent = summary.subId || 'SUB-01';
+            document.getElementById('sub-sum-acc').textContent = `${summary.avgSsvep}%`;
+            document.getElementById('sub-sum-frac').textContent = `(${summary.sumCorrect} / ${summary.sumTrials} รอบ)`;
+            document.getElementById('sub-sum-done').textContent = `${summary.completedCount} / 6 เงื่อนไข`;
+            document.getElementById('sub-sum-cond-pill').textContent = `${summary.completedCount} Conditions`;
+
+            const sumWrong = summary.sumWrong !== undefined ? summary.sumWrong : Math.max(0, summary.sumTrials - summary.sumCorrect);
+            const wrongPct = summary.wrongPct !== undefined ? summary.wrongPct : (100 - Number(summary.avgSsvep)).toFixed(1);
+
+            document.getElementById('sub-sum-correct-pct').textContent = `${summary.avgSsvep}%`;
+            document.getElementById('sub-sum-wrong-pct').textContent = `${wrongPct}%`;
+            document.getElementById('sub-sum-correct-cnt').innerHTML = `${summary.sumCorrect} <span style="font-size:14px;font-weight:500;color:#0f766e;">ครั้ง</span>`;
+            document.getElementById('sub-sum-wrong-cnt').innerHTML = `${sumWrong} <span style="font-size:14px;font-weight:500;color:#e11d48;">ครั้ง</span>`;
+            document.getElementById('sub-sum-correct-bar').style.width = `${summary.avgSsvep}%`;
+            document.getElementById('sub-sum-wrong-bar').style.width = `${wrongPct}%`;
+            document.getElementById('sub-sum-total-trials').textContent = `${summary.sumTrials} รอบ`;
+
+            const fCard = document.getElementById('sub-sum-fcard');
+            const fBadge = document.getElementById('sub-sum-fbadge');
+            const fIcon = document.getElementById('sub-sum-ficon');
+            const fTitle = document.getElementById('sub-sum-ftitle');
+            const fIdx = document.getElementById('sub-sum-fidx');
+            fIdx.textContent = `${summary.displayIdxPct}%`;
+
+            if (summary.fatigueLevel === 'ต่ำ') {
+                fCard.style.borderColor = '#a7f3d0';
+                fBadge.style.background = '#ecfdf5';
+                fBadge.style.color = '#047857';
+                fBadge.style.borderColor = '#a7f3d0';
+                fIcon.style.background = '#ecfdf5';
+                fIcon.style.borderColor = '#a7f3d0';
+                fIcon.style.color = '#059669';
+                fTitle.textContent = 'ความล้าระดับต่ำ (Low)';
+                fTitle.style.color = '#047857';
+                fIdx.style.color = '#047857';
+            } else if (summary.fatigueLevel === 'สูง') {
+                fCard.style.borderColor = '#fecdd3';
+                fBadge.style.background = '#fff1f2';
+                fBadge.style.color = '#be123c';
+                fBadge.style.borderColor = '#fecdd3';
+                fIcon.style.background = '#fff1f2';
+                fIcon.style.borderColor = '#fecdd3';
+                fIcon.style.color = '#e11d48';
+                fTitle.textContent = 'ความล้าระดับสูง (High)';
+                fTitle.style.color = '#be123c';
+                fIdx.style.color = '#be123c';
+            } else {
+                fCard.style.borderColor = '#fde68a';
+                fBadge.style.background = '#fffbeb';
+                fBadge.style.color = '#b45309';
+                fBadge.style.borderColor = '#fde68a';
+                fIcon.style.background = '#fffbeb';
+                fIcon.style.borderColor = '#fde68a';
+                fIcon.style.color = '#d97706';
+                fTitle.textContent = 'ความล้าระดับกลาง (Medium)';
+                fTitle.style.color = '#b45309';
+                fIdx.style.color = '#b45309';
+            }
+
+            const tbody = document.getElementById('sub-sum-tbody');
+            tbody.innerHTML = (summary.rows || []).map(r => {
+                const badgeBg = r.freqLabel === 'Mixed' ? '#eef2ff' : '#f0f9ff';
+                const badgeColor = r.freqLabel === 'Mixed' ? '#4338ca' : '#0369a1';
+                const badgeBorder = r.freqLabel === 'Mixed' ? '#c7d2fe' : '#bae6fd';
+
+                if (!r.isCompleted) {
+                    return `<tr style="color:#a1a1aa;background:rgba(161,161,170,0.08);">
+                        <td class="mono" style="padding-left:24px;font-weight:700;">#${r.index}</td>
+                        <td style="font-weight:600;">${r.pattern}</td>
+                        <td><span style="padding:4px 10px;border-radius:7px;font-size:13px;font-weight:700;opacity:0.6;background:${badgeBg};color:${badgeColor};border:1px solid ${badgeBorder};">${r.freqLabel}</span></td>
+                        <td style="text-align:center;font-style:italic;">ไม่ได้ทดสอบ (หยุดพัก)</td>
+                        <td style="text-align:right;padding-right:24px;" class="mono">—</td>
+                    </tr>`;
+                }
+                return `<tr>
+                    <td class="mono" style="padding-left:24px;font-weight:700;color:#71717a;">#${r.index}</td>
+                    <td style="font-weight:600;">${r.pattern}</td>
+                    <td><span style="padding:4px 10px;border-radius:7px;font-size:13px;font-weight:700;background:${badgeBg};color:${badgeColor};border:1px solid ${badgeBorder};">${r.freqLabel}</span></td>
+                    <td style="text-align:center;font-weight:700;" class="mono">${r.correct} / ${r.trials}</td>
+                    <td style="text-align:right;padding-right:24px;font-weight:700;color:#087f8c;" class="mono">${r.ssvepPct}%</td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('sub-final-summary-overlay').classList.add('active');
+        };
+    </script>
+</body>
+
+</html>

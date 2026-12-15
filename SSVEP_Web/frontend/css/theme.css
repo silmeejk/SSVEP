@@ -1,0 +1,786 @@
+html {
+    font-size: 17px;
+    /* ค่ามาตรฐานคือ 16px เพิ่มเป็น 17px-18px จะขยายตัวอักษรทั้งเว็บ */
+}
+
+:root {
+    --ink: #14283f;
+    --muted: #718096;
+    --teal: #087f8c;
+    --teal-dark: #076875;
+    --line: #e3eaf0;
+    --panel: #ffffff;
+}
+
+body {
+    background: #f3f6fa !important;
+    color: var(--ink);
+    font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+
+.pulse-live {
+    animation: pulseLive 2s infinite;
+}
+
+@keyframes pulseLive {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.2);
+    }
+}
+
+/* =========================================================================
+HEADER & STEPPER NAVIGATION
+========================================================================= */
+.site-header {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e5ebf1;
+    box-shadow: 0 3px 18px rgba(22, 42, 64, 0.035);
+    backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.brand-symbol {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #e9f5f5;
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.brand-symbol svg {
+    width: 29px;
+    height: 29px;
+}
+
+.connection-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #f4dfb7;
+    background: #fff9ed;
+    color: #a66a13;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.connection-pill.is-live {
+    border-color: #bfe3e4;
+    background: #edf7f7;
+    color: var(--teal-dark);
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e5a32d;
+    box-shadow: 0 0 0 3px #fdf0d5;
+}
+
+.connection-pill.is-live .connection-dot {
+    background: #087f8c;
+    box-shadow: 0 0 0 3px #d2eeee;
+}
+
+.stage-nav ol {
+    gap: 6px;
+}
+
+.stage-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.stage-link:hover {
+    background: #f5f8fa;
+    color: #334155;
+}
+
+.stage-link.is-active {
+    color: var(--teal-dark);
+    background: #edf7f7;
+    border-color: #d9eded;
+}
+
+.stage-link.is-done {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.stage-number {
+    font: 700 12px 'JetBrains Mono', monospace;
+    color: #94a3b8;
+}
+
+.stage-link.is-active .stage-number {
+    color: var(--teal);
+}
+
+.stage-link.is-done .stage-number {
+    color: #059669;
+}
+
+/* =========================================================================
+UNIFIED CLINICAL CARDS & BUTTONS
+========================================================================= */
+.clinical-card {
+    background: #ffffff;
+    border: 1px solid #e2eaf0;
+    border-radius: 22px;
+    box-shadow: 0 12px 36px rgba(25, 49, 74, 0.055);
+}
+
+.clinical-banner {
+    background: linear-gradient(135deg, #12344a 0%, #155366 58%, #087f8c 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(18, 52, 74, 0.14);
+    position: relative;
+    overflow: hidden;
+}
+
+.clinical-banner::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    right: -110px;
+    top: -100px;
+    box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.teal-gradient-btn {
+    background: linear-gradient(110deg, #087f8c, #126b91);
+    color: #ffffff;
+    box-shadow: 0 7px 16px rgba(8, 127, 140, 0.18);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.teal-gradient-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(8, 127, 140, 0.25);
+}
+
+.teal-gradient-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================================================
+STAGE 1: SUBJECT REGISTRATION STYLES
+========================================================================= */
+.registration-stage {
+    max-width: 1160px;
+    margin: 36px auto 64px;
+}
+
+.registration-layout {
+    display: grid;
+    grid-template-columns: minmax(310px, 0.84fr) minmax(540px, 1.16fr);
+    background: #fff;
+    border: 1px solid #e2eaf0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(25, 49, 74, 0.075);
+    min-height: 580px;
+}
+
+.registration-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 42px 38px;
+    background: linear-gradient(150deg, #12344a 0%, #155366 58%, #087f8c 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.registration-intro:after {
+    content: '';
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    right: -185px;
+    top: 35px;
+    box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.025), 0 0 0 70px rgba(255, 255, 255, 0.02);
+}
+
+.intro-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 11px 'Inter', sans-serif;
+    letter-spacing: 1.6px;
+    color: #b9e3e4;
+}
+
+.intro-kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #65d3c7;
+    box-shadow: 0 0 0 4px rgba(101, 211, 199, 0.14);
+}
+
+.intro-art {
+    height: 180px;
+    width: 100%;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 18px 0 16px;
+}
+
+.art-orbit {
+    position: absolute;
+    border: 1px solid rgba(200, 242, 240, 0.18);
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+}
+
+.orbit-two {
+    width: 190px;
+    height: 190px;
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+.art-core {
+    width: 92px;
+    height: 92px;
+    border-radius: 28px;
+    background: rgba(224, 250, 247, 0.12);
+    border: 1px solid rgba(224, 250, 247, 0.3);
+    display: grid;
+    place-items: center;
+    color: #b5f0e9;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    transform: rotate(-7deg);
+}
+
+.art-core svg {
+    width: 58px;
+    height: 58px;
+    transform: rotate(7deg);
+}
+
+.art-chip {
+    position: absolute;
+    font: 700 11px 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    color: #d3f3ef;
+    background: rgba(5, 35, 52, 0.35);
+    border: 1px solid rgba(207, 243, 239, 0.22);
+    padding: 6px 11px;
+    border-radius: 8px;
+}
+
+.chip-top {
+    top: 19px;
+    right: 18%;
+}
+
+.chip-bottom {
+    bottom: 13px;
+    left: 17%;
+}
+
+.intro-eyebrow {
+    font: 700 12px 'Inter', 'Noto Sans Thai', sans-serif;
+    letter-spacing: 1.4px;
+    color: #9edbd8;
+    margin-top: 2px;
+}
+
+.registration-intro h2 {
+    font-size: 32px;
+    line-height: 1.42;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-top: 9px;
+}
+
+.registration-intro h2 span {
+    color: #8ce0d6;
+}
+
+.intro-description {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #d8eaee;
+    margin-top: 12px;
+    max-width: 360px;
+}
+
+.intro-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+    width: 100%;
+    margin: 26px 0 20px;
+}
+
+.protocol-note {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+}
+
+.note-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #a8e9e0;
+    flex: none;
+}
+
+.note-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.protocol-note strong {
+    font-size: 13px;
+    color: #f3fbfb;
+    display: block;
+}
+
+.protocol-note p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #cce2e7;
+    margin-top: 3px;
+}
+
+.registration-card {
+    padding: 44px 48px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 26px;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.form-step-label {
+    font: 700 11px 'Inter', sans-serif;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+}
+
+.form-heading h3 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: #1c3045;
+    margin-top: 7px;
+}
+
+.form-heading p {
+    font-size: 13.5px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.form-heading-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: #edf7f7;
+    border: 1px solid #d9eded;
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+}
+
+.form-heading-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.registration-form {
+    padding-top: 26px;
+}
+
+.form-section-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.form-section-caption span {
+    font: 700 11px 'JetBrains Mono', monospace;
+    color: var(--teal);
+    background: #eaf5f5;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.form-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 20px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+.field-en {
+    font: 600 10px 'Inter', sans-serif;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    margin-left: 5px;
+}
+
+.required-mark {
+    color: #d65c62;
+    font-weight: 700;
+}
+
+.field-control {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    background: #f8fafb;
+    border: 1px solid #dfe7ed;
+    border-radius: 11px;
+    transition: 0.18s;
+    overflow: hidden;
+}
+
+.field-control:focus-within {
+    background: #fff;
+    border-color: #51a9aa;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.09);
+}
+
+.field-control input,
+.field-control select {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 0 15px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field-control input[type=number] {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.field-control select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 36px;
+}
+
+.select-control {
+    position: relative;
+}
+
+.select-control:after {
+    content: '';
+    position: absolute;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.8px solid #64748b;
+    border-bottom: 1.8px solid #64748b;
+    transform: rotate(45deg) translateY(-2px);
+    pointer-events: none;
+}
+
+.field-prefix {
+    padding-left: 15px;
+    color: #64748b;
+    font: 700 11px 'JetBrains Mono', monospace;
+    border-right: 1px solid #e3eaf0;
+    margin-right: 2px;
+    padding-right: 12px;
+}
+
+.field-suffix {
+    padding: 0 15px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.field-hint {
+    font-size: 11.5px;
+    color: #8795a4;
+    margin-top: 7px;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid #edf1f4;
+    margin-top: 32px;
+    padding-top: 24px;
+}
+
+.form-footer p {
+    font-size: 13px;
+    color: #718096;
+}
+
+.continue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #087f8c, #126b91);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 7px 16px rgba(8, 127, 140, 0.17);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.continue-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(8, 127, 140, 0.24);
+}
+
+.continue-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.card-footnote {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: #8795a4;
+    font-size: 11.5px;
+}
+
+.card-footnote svg {
+    width: 16px;
+    height: 16px;
+    color: #7ba9a8;
+    flex: none;
+}
+
+@media(max-width:900px) {
+    .header-inner {
+        padding-top: 13px;
+        padding-bottom: 10px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .stage-nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .stage-nav ol {
+        width: max-content;
+    }
+
+    .stage-link {
+        padding: 9px 11px;
+    }
+
+    .registration-stage {
+        margin: 24px auto 42px;
+    }
+
+    .registration-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-intro {
+        padding: 28px 30px 26px;
+    }
+
+    .intro-art {
+        height: 115px;
+        margin: 10px 0;
+    }
+
+    .art-orbit {
+        width: 105px;
+        height: 105px;
+    }
+
+    .orbit-two {
+        width: 135px;
+        height: 135px;
+    }
+
+    .art-core {
+        width: 68px;
+        height: 68px;
+        border-radius: 21px;
+    }
+
+    .art-core svg {
+        width: 43px;
+        height: 43px;
+    }
+
+    .registration-intro h2 {
+        font-size: 27px;
+    }
+
+    .intro-description {
+        max-width: 600px;
+    }
+
+    .intro-divider {
+        margin: 16px 0;
+    }
+
+    .registration-card {
+        padding: 32px;
+    }
+
+
+}
+
+@media(max-width:560px) {
+    .brand-copy h1 {
+        font-size: 14px;
+    }
+
+    .brand-copy p {
+        font-size: 10px;
+    }
+
+    .stage-link {
+        font-size: 11.5px;
+    }
+
+    .registration-stage {
+        margin: 16px auto 30px;
+    }
+
+    .registration-layout {
+        border-radius: 17px;
+    }
+
+    .registration-intro {
+        padding: 24px 22px;
+    }
+
+    .registration-card {
+        padding: 26px 21px 22px;
+    }
+
+    .form-heading h3 {
+        font-size: 22px;
+    }
+
+    .form-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-footer {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .continue-button {
+        width: 100%;
+    }
+
+    .form-footer p {
+        text-align: right;
+    }
+
+
+}
