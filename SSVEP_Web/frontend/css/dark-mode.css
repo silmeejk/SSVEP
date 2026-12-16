@@ -1,0 +1,353 @@
+/* =========================================================
+   DARK MODE THEME OVERRIDES (โทนดำ-เทา Neutral Dark Gray - High Contrast Text)
+   ========================================================= */
+html.dark body {
+    background-color: #121212 !important;
+    color: #f8fafc !important;
+}
+
+/* Header & Navigation */
+html.dark .site-header,
+html.dark header,
+html.dark nav {
+    background-color: #1b1b1d !important;
+    border-color: #2e2e32 !important;
+}
+
+html.dark .header-inner h1,
+html.dark .brand-copy h1,
+html.dark .stage-link,
+html.dark .stage-link span {
+    color: #ffffff !important;
+}
+
+html.dark .stage-link {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    opacity: 0.92;
+}
+
+html.dark .stage-link:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    opacity: 1;
+}
+
+html.dark .stage-link.is-active {
+    background-color: rgba(8, 127, 140, 0.32) !important;
+    border-color: #2dd4bf !important;
+    opacity: 1;
+}
+
+html.dark .stage-link.is-active .stage-number {
+    color: #5eead4 !important;
+}
+
+/* Dark Mode Toggle Button */
+html.dark #btn-toggle-darkmode {
+    background-color: #262629 !important;
+    border-color: #4b5563 !important;
+    color: #ffffff !important;
+}
+
+html.dark #btn-toggle-darkmode:hover {
+    background-color: #323236 !important;
+}
+
+/* Stage 1: Registration Portal */
+html.dark .registration-layout {
+    background-color: #1b1b1d !important;
+    border-color: #2e2e32 !important;
+}
+
+html.dark .registration-intro {
+    background: linear-gradient(150deg, #182224 0%, #17363c 58%, #076875 100%) !important;
+    color: #ffffff !important;
+}
+
+html.dark .registration-intro .protocol-note {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+html.dark .registration-intro .protocol-note p {
+    color: #e2e8f0 !important;
+}
+
+/* แก้กล่องเลข 01 หน้าลงทะเบียนไม่ให้เป็นสีขาวใน Dark Mode */
+html.dark .form-section-caption {
+    color: #f1f5f9 !important;
+}
+
+html.dark .form-section-caption span {
+    background-color: rgba(8, 127, 140, 0.32) !important;
+    border: 1px solid rgba(45, 212, 191, 0.45) !important;
+    color: #5eead4 !important;
+}
+
+html.dark .form-heading-icon {
+    background-color: rgba(8, 127, 140, 0.28) !important;
+    border-color: rgba(45, 212, 191, 0.4) !important;
+    color: #5eead4 !important;
+}
+
+/* Cards & White Containers */
+html.dark .registration-card,
+html.dark .clinical-card,
+html.dark .bg-white {
+    background-color: #1b1b1d !important;
+    border-color: #2e2e32 !important;
+    color: #f8fafc !important;
+}
+
+/* Sub-containers, Pill Trackers & Empty States */
+html.dark #clf-empty-state,
+html.dark .field-control,
+html.dark .bg-\[\#f8fafb\],
+html.dark .bg-\[\#f8fafb\]\/60,
+html.dark .bg-\[\#f8fafc\],
+html.dark .bg-\[\#f1f5f9\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/90,
+html.dark .bg-slate-100 {
+    background-color: #242427 !important;
+    border-color: #3f3f46 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ปุ่มที่ถูกเลือกและยังไม่ถูกเลือกใน Pattern / Frequency / Quick Trials / Camera Source */
+html.dark .pat-btn,
+html.dark #mode-single-btn,
+html.dark #mode-harmonic-btn,
+html.dark .quick-trial-btn,
+html.dark #cam-src-mediapipe,
+html.dark #cam-src-huskylens,
+html.dark #cam-src-huskylens-mp {
+    color: #e2e8f0 !important;
+}
+
+html.dark .pat-btn.bg-white,
+html.dark #mode-single-btn.bg-white,
+html.dark #mode-harmonic-btn.bg-white,
+html.dark .quick-trial-btn.bg-white,
+html.dark #cam-src-mediapipe.bg-white,
+html.dark #cam-src-huskylens.bg-white,
+html.dark #cam-src-huskylens-mp.bg-white {
+    background-color: #164e56 !important;
+    border: 1px solid #2dd4bf !important;
+    color: #ffffff !important;
+}
+
+html.dark .pat-btn.bg-white div,
+html.dark #mode-single-btn.bg-white div,
+html.dark #mode-harmonic-btn.bg-white div {
+    color: #ffffff !important;
+}
+
+/* ปุ่ม "พักชั่วคราว" และสถานะสีเหลือง (Amber) */
+html.dark #btn-pause-exp,
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/75,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-100,
+html.dark .bg-amber-100\/90 {
+    background-color: rgba(245, 158, 11, 0.2) !important;
+    border-color: rgba(251, 191, 36, 0.5) !important;
+    color: #fde68a !important;
+}
+
+html.dark .text-amber-800,
+html.dark .text-amber-700,
+html.dark .text-amber-600 {
+    color: #fde68a !important;
+}
+
+/* กล่องสถานะสีแดง */
+html.dark #eeg-quality-badge.bg-rose-50,
+html.dark .bg-\[\#fff1f2\],
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-rose-50\/60,
+html.dark .bg-rose-50\/75,
+html.dark .bg-rose-100,
+html.dark .bg-rose-100\/90 {
+    background-color: rgba(244, 63, 94, 0.2) !important;
+    border-color: rgba(251, 113, 133, 0.5) !important;
+    color: #fecdd3 !important;
+}
+
+html.dark .text-\[\#be123c\],
+html.dark .text-\[\#e11d48\],
+html.dark .text-rose-700,
+html.dark .text-rose-600 {
+    color: #fecdd3 !important;
+}
+
+/* กล่องสถานะสีเขียว */
+html.dark .bg-\[\#f0fdfa\],
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/75,
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-100\/90,
+html.dark .bg-teal-50 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    border-color: rgba(52, 211, 153, 0.5) !important;
+    color: #a7f3d0 !important;
+}
+
+html.dark .text-\[\#115e59\],
+html.dark .text-\[\#0f766e\],
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-emerald-600,
+html.dark .text-teal-700 {
+    color: #a7f3d0 !important;
+}
+
+/* ปุ่มสีเข้ม */
+html.dark .bg-\[\#0d1526\] {
+    background-color: #0d9488 !important;
+    color: #ffffff !important;
+}
+
+html.dark .bg-\[\#0d1526\]:hover {
+    background-color: #0f766e !important;
+}
+
+/* ป้ายชื่อช่องสัญญาณบนกราฟ EEG (Ch1 - Ch4) */
+html.dark .bg-sky-50\/95,
+html.dark .bg-emerald-50\/95,
+html.dark .bg-indigo-50\/95,
+html.dark .bg-amber-50\/95,
+html.dark .bg-teal-50\/95 {
+    background-color: rgba(24, 24, 27, 0.92) !important;
+    border-color: #52525b !important;
+}
+
+html.dark .text-sky-700 {
+    color: #7dd3fc !important;
+}
+
+html.dark .text-indigo-700 {
+    color: #c7d2fe !important;
+}
+
+/* Text Colors ทั่วไป - ปรับให้สว่างชัดเจนขึ้น */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark strong,
+html.dark label,
+html.dark .text-\[\#14283f\],
+html.dark .text-\[\#1e324a\],
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+    color: #ffffff !important;
+}
+
+html.dark p,
+html.dark span,
+html.dark .text-slate-600 {
+    color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .field-hint,
+html.dark .field-en,
+html.dark .card-footnote {
+    color: #cbd5e1 !important;
+}
+
+/* Inputs & Selects */
+html.dark input,
+html.dark select {
+    background-color: #18181b !important;
+    border-color: #52525b !important;
+    color: #ffffff !important;
+}
+
+html.dark input::placeholder {
+    color: #94a3b8 !important;
+}
+
+html.dark #sub-gender option,
+html.dark #sub-feedback option {
+    background-color: #18181b !important;
+    color: #ffffff !important;
+}
+
+/* Teal Badges & Active Pills */
+html.dark .bg-\[\#edf7f7\],
+html.dark .bg-\[\#eaf5f5\],
+html.dark .from-\[\#edf7f7\] {
+    background-color: rgba(8, 127, 140, 0.3) !important;
+    background-image: none !important;
+    border-color: rgba(45, 212, 191, 0.45) !important;
+    color: #5eead4 !important;
+}
+
+html.dark .text-\[\#076875\],
+html.dark .text-\[\#087f8c\] {
+    color: #5eead4 !important;
+}
+
+/* Tables & Borders */
+html.dark .border-slate-300,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-100,
+html.dark .border-\[\#cbd5e1\],
+html.dark .border-\[\#cbe6e7\],
+html.dark .border-\[\#e2e8f0\],
+html.dark .border-\[\#e2eaf0\],
+html.dark .border-\[\#edf1f4\],
+html.dark .border-\[\#e3eaf0\],
+html.dark .border-\[\#dfe7ed\],
+html.dark tr {
+    border-color: #3f3f46 !important;
+}
+
+html.dark thead,
+html.dark th {
+    background-color: #27272a !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark tr:hover {
+    background-color: #27272a !important;
+}
+
+/* =========================================================
+   MODAL ประเมินระดับความล้า (Dual Fatigue Survey Modal)
+   ========================================================= */
+html.dark #dual-fatigue-survey-modal>div {
+    background: #1b1b1d !important;
+    border: 1px solid #3f3f46 !important;
+    color: #ffffff !important;
+}
+
+html.dark #dual-fatigue-survey-modal h3 {
+    color: #ffffff !important;
+}
+
+html.dark #dual-fatigue-survey-modal p {
+    color: #e2e8f0 !important;
+}
+
+/* Header Connection Pill (Unicorn EEG Status) */
+html.dark #unicorn-conn-badge.bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.2) !important;
+    border-color: rgba(251, 191, 36, 0.5) !important;
+    color: #fde68a !important;
+}
+
+html.dark #unicorn-conn-badge.bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    border-color: rgba(52, 211, 153, 0.5) !important;
+    color: #a7f3d0 !important;
+}
